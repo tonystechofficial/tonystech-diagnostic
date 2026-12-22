@@ -51,12 +51,14 @@ const STABILITY_FACTOR: Record<Stability, number> = {
   unstable: 0.3,
 };
 
-/** Setup price: base + per weekly hour saved, capped. Monthly fee for upkeep. */
+/** Setup price: base + per weekly hour saved, capped. Monthly fee for upkeep.
+ *  Built on a 500 € day rate (TJM): half goes to URSSAF/taxes, ~12 billable
+ *  days a month leave ~3 000 € net. Tool 1.5 d, automation 3-10 d, AI 4-16 d. */
 export const PRICING: Record<
   Solution,
   { base: number; perWeeklyHour: number; cap: number; monthly: number }
 > = {
-  tool: { base: 600, perWeeklyHour: 0, cap: 600, monthly: 0 },
+  tool: { base: 750, perWeeklyHour: 0, cap: 750, monthly: 0 },
   automation: { base: 1500, perWeeklyHour: 300, cap: 5000, monthly: 150 },
   ai: { base: 2000, perWeeklyHour: 400, cap: 8000, monthly: 250 },
   custom: { base: 4000, perWeeklyHour: 500, cap: 15000, monthly: 300 },

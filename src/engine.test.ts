@@ -40,7 +40,7 @@ describe("analyseTask", () => {
   });
 
   it("prices the setup by solution, capped", () => {
-    expect(analyseTask({ ...base, nature: "tool" }).setupPrice).toBe(600);
+    expect(analyseTask({ ...base, nature: "tool" }).setupPrice).toBe(750);
     // automation: 1500 + 300 per weekly hour saved, rounded to 50
     expect(analyseTask(base).setupPrice).toBe(2800);
     const huge = analyseTask({ ...base, timesPerWeek: 500 });
