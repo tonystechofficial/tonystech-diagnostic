@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic gain de temps – Tony's Tech</title>
+  <meta name="description" content="En 5 minutes, découvrez combien d'heures et d'euros votre structure peut gagner grâce aux outils, à l'automatisation et à l'IA." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="top">
+    <img src="/src/logo.webp" alt="Tony's Tech" class="logo" />
+    <a class="btn ghost" href="#diagnostic">Faire mon diagnostic</a>
+  </header>
+
+  <section class="hero">
+    <h1>Combien d'heures votre équipe perd-elle chaque semaine ?</h1>
+    <p class="lead">Relances, ressaisies, prises de rendez-vous, e-mails répétitifs… En 5 minutes, ce diagnostic chiffre le temps et l'argent que vous pouvez récupérer, et vous propose les solutions avec leur prix.</p>
+    <ul class="promises">
+      <li><strong>Plus de temps</strong> pour votre vrai métier</li>
+      <li><strong>Moins d'erreurs</strong> et d'oublis coûteux</li>
+      <li><strong>Moins de fatigue</strong> et de charge mentale</li>
+      <li><strong>Plus de productivité</strong> sans embaucher</li>
+    </ul>
+  </section>
+
+  <section class="cases">
+    <h2>Vous vous reconnaissez ?</h2>
+    <p class="muted">Choisissez votre activité : on pré-remplit le diagnostic avec les tâches les plus fréquentes chez vos confrères. Vous ajustez ensuite à votre réalité.</p>
+    <div id="case-grid" class="case-grid"></div>
+  </section>
+
+  <section id="diagnostic" class="diag">
+    <h2>Votre diagnostic</h2>
+    <p class="muted">Pour chaque tâche répétitive, indiquez combien de fois elle revient par semaine et combien de temps elle prend. Les chiffres approximatifs suffisent.</p>
+    <div id="tasks"></div>
+    <button id="add-task" class="btn ghost" type="button">+ Ajouter une tâche</button>
+  </section>
+
+  <section id="result" class="result" hidden></section>
+
+  <footer class="foot">
+    Tony's Tech · Ingénieur full-stack & IA · Bordeaux, Paris et à distance
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
