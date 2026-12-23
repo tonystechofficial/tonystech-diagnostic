@@ -535,6 +535,7 @@ if (speechSupported()) {
   });
   label("Dicter");
   mic.hidden = false;
+  $("#mic-note").hidden = false; // the browser, not this site, turns the voice into text
   mic.addEventListener("click", () => {
     if (listening) return dictation.stop();
     stopExample();
