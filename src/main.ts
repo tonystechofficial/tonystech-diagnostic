@@ -144,7 +144,7 @@ function renderResult() {
       <a class="btn" href="mailto:${ISSUER.email}?subject=${encodeURIComponent("Diagnostic gain de temps – " + ref)}&body=${encodeURIComponent(
         `Bonjour Tony,\n\nJ'ai fait le diagnostic (réf. ${ref}). Potentiel : ${hm(e.hoursSavedPerWeek)} par semaine, ${eur(e.euroGainPerYear)} par an.\nJe souhaite réserver l'appel gratuit de 20 minutes.\n\n`,
       )}">Réserver par e-mail</a>
-      <a class="btn ghost" href="#rdv">Autres moyens : assistante IA, appel, SMS</a>
+      <a class="btn ghost" href="https://wa.me/33768012072?text=${encodeURIComponent(`Bonjour Tony, j'ai fait le diagnostic (réf. ${ref}). Je souhaite un appel.`)}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
       <button class="btn ghost" id="print" type="button">Télécharger en PDF</button>
     </div>`
     : `<p class="lead">Avec ces chiffres, aucune solution ne serait rentable pour vous. Ajoutez vos tâches les plus longues ou les plus fréquentes pour voir le potentiel.</p>`;
@@ -186,10 +186,6 @@ document.addEventListener("input", (ev) => {
   t[f] = el instanceof HTMLInputElement && el.type === "number" ? Math.max(0, Number(el.value) || 0) : (el.value as Nature | Stability | string);
   renderResult(); // keep focus: do not re-render the inputs
 });
-
-// Hide the absence notice once its date has passed.
-const notice = document.getElementById("rdv-notice");
-if (notice && new Date() >= new Date(notice.dataset.until + "T00:00:00")) notice.remove();
 
 renderCases();
 refresh();
