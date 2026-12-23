@@ -187,5 +187,9 @@ document.addEventListener("input", (ev) => {
   renderResult(); // keep focus: do not re-render the inputs
 });
 
+// Hide the absence notice once its date has passed.
+const notice = document.getElementById("rdv-notice");
+if (notice && new Date() >= new Date(notice.dataset.until + "T00:00:00")) notice.remove();
+
 renderCases();
 refresh();
