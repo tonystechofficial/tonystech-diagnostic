@@ -68,6 +68,14 @@ describe("recommendation", () => {
     expect(r.paybackMonths).toBe(Infinity);
     expect(r.recommended).toBe(false);
   });
+
+  it("does not recommend a time saver that would take years to pay back", () => {
+    // 5 payment reminders of 20 min a week: 1.42 h saved/week, but 150 €/month of upkeep leaves 16 €/month: 118 months.
+    const r = analyseTask({ ...base, timesPerWeek: 5, minutesEach: 20 });
+    expect(r.hoursSavedPerWeek).toBeGreaterThan(1);
+    expect(r.paybackMonths).toBeGreaterThan(24);
+    expect(r.recommended).toBe(false);
+  });
 });
 
 describe("buildEstimate", () => {

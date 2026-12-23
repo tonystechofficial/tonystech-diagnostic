@@ -54,6 +54,10 @@ export function mergeCards(current: Card[], incoming: Draft[], dismissed: Draft[
   return [...kept, ...added];
 }
 
+/** Counts in the estimate only with numbers the story gave or the visitor set or confirmed:
+ *  an hour the AI had to guess is shown on the card, never priced. */
+export const isPriced = (c: Card): boolean => c.manual || !c.guessed;
+
 export const toTaskInput = (c: Card): TaskInput => ({
   name: c.name,
   timesPerWeek: toWeekly(c.count, c.per) * c.people,

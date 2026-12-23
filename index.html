@@ -6,6 +6,19 @@
   <title>Racontez-moi votre semaine – Tony's Tech</title>
   <meta name="description" content="Racontez votre semaine avec vos mots : une IA repère les tâches qui vous font perdre du temps, chiffre ce que vous pouvez récupérer et vous propose les solutions avec leur prix." />
   <link rel="stylesheet" href="/src/style.css" />
+  <script>
+    // Just after a deploy, a page can come from the old version and ask for a script the new one
+    // no longer has (Cloudflare "version skew"): reload, twice at most, instead of a dead page.
+    addEventListener("error", (e) => {
+      const s = e.target;
+      if (!(s instanceof HTMLScriptElement) || !s.src.includes("/assets/")) return;
+      const n = Number(sessionStorage.getItem("asset-retry") || 0);
+      if (n < 2) {
+        sessionStorage.setItem("asset-retry", String(n + 1));
+        setTimeout(() => location.reload(), 1500);
+      }
+    }, true);
+  </script>
 </head>
 <body>
   <header class="top">

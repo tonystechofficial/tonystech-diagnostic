@@ -28,3 +28,23 @@
 - **Decision:** a task is quoted only if its monthly gain exceeds its monthly fee, and it saves ≥ 1 h/week or pays back within 12 months. This replaces the last clause of the 2026-12-22 entry.
 - **Why:** never sell something that costs more than it returns.
 - **Undo:** `recommended` in `src/engine.ts` and its test.
+
+## 2026-12-23 — Hours the AI had to guess are not priced
+- **Context:** Tony tested a week told in broad strokes ("l'organisation, la gestion de l'équipe, la compta…", no durations). The AI filled in 1 to 2 h a week per area and the quote listed four "outil adapté" lines, 338 h and 10 152 € a year, 3 000 € of setup: all built on hours nobody gave.
+- **Decision:** a card whose numbers the AI had to estimate (`guessed`) is shown as "À préciser" (dashed border, "C'est à peu près ça" button) and stays out of the totals, the two Mondays and the quote until the visitor adjusts or confirms it. Every example week now gives a frequency and a duration for each task.
+- **Why:** the page promises an estimate "fondée sur votre récit"; a price built on invented hours is not one.
+- **Rejected:** pricing guesses with an "estimé" mark (the total would still be invented); dropping vague tasks (the visitor would not know what to add).
+- **Undo:** `isPriced` in `src/listen.ts`.
+
+## 2026-12-23 — Longest quoted payback: two years
+- **Context:** with 150 to 250 € a month of upkeep per task, a task saving just over 1 h a week was quoted with a 40-month payback (judo reminders) or 118 months (payment reminders, 5 × 20 min a week).
+- **Decision:** a task is quoted if it pays back within 12 months, or saves at least 1 h a week and pays back within 24 months (`MAX_PAYBACK_MONTHS`). Replaces the "saves ≥ 1 h/week" clause of 2026-12-22.
+- **Why:** nobody should be advised to wait ten years for a return.
+- **Open:** the monthly fee counted per task is what pushes most automations and AI assistants out; whether it should be one fee per client is Tony's pricing choice (docs/STATE.md).
+- **Undo:** `MAX_PAYBACK_MONTHS` and `recommended` in `src/engine.ts`.
+
+## 2026-12-23 — Reload once when a deploy leaves the page without its script
+- **Context:** twice today, a page loaded seconds after `wrangler deploy` got the previous HTML and a 404 on its hashed script, so nothing worked until a manual reload. Cloudflare documents this as version skew (deployment propagation takes a few seconds).
+- **Decision:** an inline script in `index.html` reloads the page when a script under `/assets/` fails to load, twice at most per tab; `main.ts` clears the counter once it runs.
+- **Rejected:** keeping every earlier release's files in each build (Cloudflare's option for long-lived pages; this site has one bundle and short visits); gradual deployments with version affinity (not used here).
+- **Undo:** remove the inline script and the `asset-retry` lines in `src/main.ts`.

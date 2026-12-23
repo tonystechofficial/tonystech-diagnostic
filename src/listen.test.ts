@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Draft } from "./extract";
-import { mergeCards, shouldAnalyze, toTaskInput, type Card } from "./listen";
+import { isPriced, mergeCards, shouldAnalyze, toTaskInput, type Card } from "./listen";
 
 describe("shouldAnalyze", () => {
   const story = "Le lundi je relance les adhérents qui n'ont pas payé leur cotisation.";
@@ -62,5 +62,13 @@ describe("toTaskInput", () => {
   it("turns a card into an engine task, counting every person who does it", () => {
     const c = card("x", { ...draft("Relances", "", 15), count: 1, per: "day", people: 2 });
     expect(toTaskInput(c)).toEqual({ name: "Relances", timesPerWeek: 10, minutesEach: 15, hourlyCost: 30, nature: "copy", stability: "stable", errorCostPerMonth: 0 });
+  });
+});
+
+describe("isPriced", () => {
+  it("prices numbers from the story or from the visitor, never an AI guess", () => {
+    expect(isPriced(card("s", draft("Relances des paiements", "je relance les paiements")))).toBe(true);
+    expect(isPriced(card("g", { ...draft("Comptabilité et finance"), guessed: true }))).toBe(false);
+    expect(isPriced(card("c", { ...draft("Facturation"), guessed: true }, true))).toBe(true);
   });
 });

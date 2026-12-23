@@ -3,7 +3,7 @@ import "@fontsource-variable/inter";
 import { analyseTask, buildEstimate, type Estimate } from "./engine";
 import { equivalents } from "./equivalents";
 import { locateQuote, MAX_TEXT, MIN_TEXT, type Draft, type Per } from "./extract";
-import { DEFAULT_HOURLY_COST, mergeCards, shouldAnalyze, toTaskInput, type Card } from "./listen";
+import { DEFAULT_HOURLY_COST, isPriced, mergeCards, shouldAnalyze, toTaskInput, type Card } from "./listen";
 import { DAY_START, DEFAULT_LEAVE, formatTime, parseTime, twoMondays, type TwoMondays } from "./mondays";
 import { MIC, MOON, SECTOR_ICONS, SUNSET } from "./icons";
 import { ISSUER, NATURE_LABEL, SOLUTION_INFO, STABILITY_LABEL, USE_CASES } from "./content";
@@ -99,16 +99,21 @@ function metaHtml(c: Card): string {
 
 function cardHtml(c: Card, open: boolean): string {
   const enter = !shown.has(c.id);
+  const guess = !isPriced(c);
   shown.add(c.id);
   return `
-  <article class="tcard${enter ? " enter" : ""}" data-id="${c.id}">
+  <article class="tcard${enter ? " enter" : ""}${guess ? " guess" : ""}" data-id="${c.id}">
     <div class="thead">
       <input class="tname" data-f="name" value="${esc(c.name)}" placeholder="Nom de la tâche" aria-label="Nom de la tâche" />
       <button class="x" data-remove="${c.id}" type="button" aria-label="Retirer cette tâche">×</button>
     </div>
     <p class="tmeta" data-meta>${metaHtml(c)}</p>
     ${c.quote ? `<p class="tquote">« ${esc(c.quote)} »</p>` : ""}
-    ${c.guessed && !c.manual ? `<p class="tguess">Chiffres estimés : ajustez-les si besoin.</p>` : ""}
+    ${
+      guess
+        ? `<p class="tguess"><strong>À préciser.</strong> Votre récit ne donne pas ces chiffres : je ne les compte qu'une fois ajustés ou confirmés. <button class="confirm" type="button" data-confirm="${c.id}">C'est à peu près ça</button></p>`
+        : ""
+    }
     <details class="tedit"${open ? " open" : ""}>
       <summary>Ajuster</summary>
       <div class="grid">
@@ -146,10 +151,13 @@ function renderCards() {
 }
 
 function renderTotals() {
-  const lost = cards.reduce((s, c) => s + analyseTask(toTaskInput(c)).hoursPerWeek, 0);
+  const priced = cards.filter(isPriced);
+  const pending = cards.length - priced.length;
+  const lost = priced.reduce((s, c) => s + analyseTask(toTaskInput(c)).hoursPerWeek, 0);
   const lostEl = $("#lost");
   lostEl.hidden = !cards.length;
-  lostEl.innerHTML = `≈ <strong>${hm(lost)}</strong> par semaine sur ces tâches`;
+  const later = pending ? `<span class="pending">${pending} tâche${pending > 1 ? "s" : ""} à préciser</span>` : "";
+  lostEl.innerHTML = priced.length ? `≈ <strong>${hm(lost)}</strong> par semaine sur ces tâches${later ? ` · ${later}` : ""}` : later;
   $("#to-result").hidden = !cards.length;
   const found = $("#found"); // small screens: the cards sit below the story box
   found.hidden = !cards.length;
@@ -183,9 +191,11 @@ async function fetchTasks(text: string, signal: AbortSignal): Promise<Draft[]> {
   return data.tasks;
 }
 
-const foundStatus = (n: number) =>
+const foundStatus = (n: number, pending = 0) =>
   n
-    ? `${n} tâche${n > 1 ? "s" : ""} repérée${n > 1 ? "s" : ""}. Continuez votre récit, ou ajustez les chiffres.`
+    ? `${n} tâche${n > 1 ? "s" : ""} repérée${n > 1 ? "s" : ""}${
+        pending ? `, dont ${pending} à préciser : combien de fois, combien de temps` : ""
+      }. Continuez votre récit, ou ajustez les chiffres.`
     : "Je n'ai pas encore repéré de tâche répétitive. Dites-moi ce qui revient souvent, combien de fois et combien de temps.";
 
 async function analyse() {
@@ -203,7 +213,7 @@ async function analyse() {
     const drafts = await fetchTasks(text, ctrl.signal);
     cards = mergeCards(cards, drafts, dismissed, newId);
     renderCards();
-    setStatus(foundStatus(cards.length));
+    setStatus(foundStatus(cards.length, cards.filter((c) => !isPriced(c)).length));
   } catch (err) {
     if (ctrl.signal.aborted) return;
     lastAnalyzed = ""; // let the next change try again
@@ -331,11 +341,18 @@ function renderResult() {
     return;
   }
   box.hidden = false;
-  const inputs = cards.map(toTaskInput);
+  const pending = cards.filter((c) => !isPriced(c)).map((c) => esc(c.name || "tâche sans nom"));
+  const inputs = cards.filter(isPriced).map(toTaskInput);
+  if (!inputs.length) {
+    // Only AI guesses so far: no Mondays and no prices built on hours the visitor never gave.
+    $("#split").innerHTML = `<p class="pending-note"><strong>Avant de chiffrer, précisez vos tâches</strong> (${pending.join(", ")}) : votre récit ne dit pas combien de fois ni combien de temps. Ajustez leurs chiffres plus haut, ou cliquez sur « C'est à peu près ça » s'ils sont justes.</p>`;
+    $("#details").innerHTML = "";
+    return;
+  }
   const e = buildEstimate(inputs);
   const lostPerWeek = inputs.reduce((s, t) => s + (t.timesPerWeek * t.minutesEach) / 60, 0);
   renderSplit(twoMondays(lostPerWeek, e.hoursSavedPerWeek, leaveNow));
-  renderDetails(e);
+  renderDetails(e, pending);
 }
 
 function renderSplit(m: TwoMondays) {
@@ -395,7 +412,7 @@ function playMondays() {
   requestAnimationFrame(run);
 }
 
-function renderDetails(e: Estimate) {
+function renderDetails(e: Estimate, pending: string[]) {
   const box = $("#details");
   const perDay = e.hoursSavedPerWeek / 5;
   const today = new Date();
@@ -426,6 +443,9 @@ function renderDetails(e: Estimate) {
   const skipped = e.skipped.length
     ? `<p class="muted small">Pas recommandé pour l'instant, le gain ne justifie pas l'investissement : ${e.skipped.map((s) => esc(s.name || "tâche sans nom")).join(", ")}. On reste honnêtes.</p>`
     : "";
+  const toConfirm = pending.length
+    ? `<p class="muted small">Pas encore chiffré, faute de chiffres dans votre récit : ${pending.join(", ")}. Précisez-les plus haut pour les ajouter.</p>`
+    : "";
 
   box.innerHTML = e.lines.length
     ? `
@@ -447,6 +467,7 @@ function renderDetails(e: Estimate) {
     <h3>Les solutions, de la plus rentable à la moins rentable</h3>
     ${lines}
     ${skipped}
+    ${toConfirm}
 
     <div class="quote">
       <div class="quote-head">
@@ -501,6 +522,13 @@ function countUp(root: HTMLElement) {
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+// The page loaded: let a later deploy retry again (see the inline script in index.html).
+try {
+  sessionStorage.removeItem("asset-retry");
+} catch {
+  // storage blocked: nothing to reset
 }
 
 // ---------- Dictation
@@ -577,6 +605,7 @@ cardsEl.addEventListener("input", (ev) => {
   }
   Object.assign(c, { [f]: value, manual: true, guessed: false });
   box.querySelector(".tguess")?.remove();
+  box.classList.remove("guess");
   box.querySelector("[data-meta]")!.innerHTML = metaHtml(c);
   renderTotals();
 });
@@ -595,6 +624,14 @@ document.addEventListener("click", (ev) => {
     if (c) {
       dismissed.push(c); // a removed task never comes back with the next analysis
       cards = cards.filter((x) => x !== c);
+      renderCards();
+    }
+  }
+  const ok = el.closest<HTMLElement>("[data-confirm]");
+  if (ok) {
+    const c = cards.find((x) => x.id === ok.dataset.confirm);
+    if (c) {
+      Object.assign(c, { manual: true, guessed: false }); // the visitor vouches for these numbers
       renderCards();
     }
   }

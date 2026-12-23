@@ -101,6 +101,11 @@ body.busy .wave i, body:has(.mic.on) .wave i { animation: wave .9s ease-in-out i
 .sol { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--gold-light); color: var(--gold-dark); font-size: .76rem; font-weight: 600; }
 .tquote { margin: 6px 0 0; font-family: "Fraunces Variable", Georgia, serif; font-style: italic; font-size: .88rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tguess { margin: 6px 0 0; font-size: .8rem; color: #8a5d00; }
+.tcard.guess { border: 1.5px dashed rgb(201 150 43 / .75); border-left: 4px solid var(--gold); }
+.confirm { display: inline-block; margin-top: 6px; padding: 4px 12px; border: 1px solid var(--gold); border-radius: 999px; background: transparent; color: var(--gold-dark); font: inherit; font-weight: 600; cursor: pointer; }
+.confirm:hover, .confirm:focus-visible { background: var(--gold-light); }
+.pending { color: var(--gold-light); font-size: .92rem; }
+.pending-note { grid-column: 1 / -1; margin: 0; padding: 18px 20px; border: 1.5px dashed var(--gold); border-radius: 14px; background: var(--paper); color: var(--ink); }
 .tedit summary { margin-top: 6px; font-size: .85rem; color: var(--gold-dark); cursor: pointer; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .grid label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); }

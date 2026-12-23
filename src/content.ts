@@ -20,14 +20,14 @@ export const SOLUTION_INFO: Record<
   tool: {
     title: "Mise en place d'un outil adapté",
     short: "Outil adapté",
-    what: "On choisit et configure le bon logiciel (réservation en ligne, paiement, signature électronique, rappels automatiques) et on forme votre équipe.",
-    benefit: "Vos clients se servent seuls, à toute heure, et votre équipe arrête de jouer les standardistes.",
+    what: "On choisit et configure le logiciel adapté à cette tâche (facturation, réservation en ligne, planning, signature électronique…) et on forme votre équipe.",
+    benefit: "Le logiciel fait le travail répétitif à votre place, et votre équipe arrête de le faire à la main.",
   },
   automation: {
     title: "Automatisation entre vos outils",
     short: "Automatisation",
     what: "Vos logiciels se parlent tout seuls (Make, n8n ou Zapier) : plus de copier-coller, plus de ressaisie, plus d'oubli.",
-    benefit: "Zéro erreur de saisie, des informations à jour partout, et des heures rendues à votre équipe.",
+    benefit: "Ce qui était recopié ou relancé à la main part tout seul, sans oubli ni erreur, et les heures reviennent à votre équipe.",
   },
   ai: {
     title: "Assistant IA dans vos tâches",
@@ -95,7 +95,7 @@ export const USE_CASES: UseCase[] = [
     label: "Cabinet comptable, avocat, conseil",
     short: "Cabinet comptable",
     story:
-      "On est cinq au cabinet. Chaque collaborateur passe environ une heure par jour à relancer les clients pour les pièces manquantes, par mail puis par téléphone. Les justificatifs arrivent de partout, mail, WhatsApp, papier, et quelqu'un les trie et les renomme : une soixantaine par semaine, quatre ou cinq minutes chacun. Ensuite on ressaisit les factures dans le logiciel comptable. Les comptes rendus de rendez-vous, je les tape le soir, une dizaine par semaine, une demi-heure chacun.",
+      "On est cinq au cabinet. Chaque collaborateur passe environ une heure par jour à relancer les clients pour les pièces manquantes, par mail puis par téléphone. Les justificatifs arrivent de partout, mail, WhatsApp, papier, et quelqu'un les trie et les renomme : une soixantaine par semaine, quatre ou cinq minutes chacun. Ensuite on ressaisit les factures dans le logiciel comptable, une vingtaine par semaine, un quart d'heure chacune. Les comptes rendus de rendez-vous, je les tape le soir, une dizaine par semaine, une demi-heure chacun.",
     emoji: "📁",
     pitch: "Collecte des pièces, saisie, relances, comptes rendus : vos collaborateurs facturent moins d'heures qu'ils n'en travaillent. Récupérez ce temps facturable.",
     tasks: [
@@ -110,13 +110,13 @@ export const USE_CASES: UseCase[] = [
     label: "Restaurant, commerce de bouche",
     short: "Restaurant",
     story:
-      "J'ai un restaurant de 40 couverts. Le téléphone sonne sans arrêt pendant le service pour les réservations, une soixantaine d'appels par semaine, trois minutes chacun, et je les note sur un cahier. Le dimanche soir, je fais les commandes fournisseurs et l'inventaire sur papier, ça me prend deux heures et demie. Je réponds aussi aux avis Google et aux messages Instagram quand j'ai le temps, une quinzaine par semaine.",
+      "J'ai un restaurant de 40 couverts. Le téléphone sonne sans arrêt pendant le service pour les réservations, une soixantaine d'appels par semaine, trois minutes chacun, et je les note sur un cahier. Le dimanche soir, je fais les commandes fournisseurs et l'inventaire sur papier, ça me prend deux heures et demie. Je réponds aussi aux avis Google et aux messages Instagram quand j'ai le temps, une quinzaine par semaine, cinq minutes chacun.",
     emoji: "🍽️",
     pitch: "Le téléphone sonne en plein service, les réservations sont notées sur un cahier, les avis Google ne sont jamais demandés ? Chaque table vide est du chiffre perdu.",
     tasks: [
       t("Réservations prises au téléphone", 60, 3, "tool", 400),
       t("Commandes fournisseurs et inventaire", 3, 45, "copy", 150),
-      t("Réponses aux avis et messages en ligne", 15, 6, "text", 0, "partial"),
+      t("Réponses aux avis et messages en ligne", 15, 5, "text", 0, "partial"),
     ],
   },
   {

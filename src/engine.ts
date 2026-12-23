@@ -65,6 +65,9 @@ export const PRICING: Record<
   custom: { base: 4000, perWeeklyHour: 500, cap: 15000, monthly: 300 },
 };
 
+/** Longest payback quoted, even for a task that saves a lot of time. */
+export const MAX_PAYBACK_MONTHS = 24;
+
 const roundTo = (n: number, step: number) => Math.round(n / step) * step;
 
 export function analyseTask(t: TaskInput): TaskResult {
@@ -83,8 +86,9 @@ export function analyseTask(t: TaskInput): TaskResult {
   );
   const monthlyNet = euroGainPerYear / 12 - p.monthly;
   const paybackMonths = monthlyNet > 0 ? setupPrice / monthlyNet : Infinity;
-  // Worth it: it pays for its own upkeep, and saves 1 h a week or pays back within a year.
-  const recommended = monthlyNet > 0 && (hoursSavedPerWeek >= 1 || paybackMonths <= 12);
+  // Worth it: pays back within a year, or saves 1 h a week and pays back within two years.
+  const recommended =
+    paybackMonths <= 12 || (hoursSavedPerWeek >= 1 && paybackMonths <= MAX_PAYBACK_MONTHS);
 
   return {
     ...t,
