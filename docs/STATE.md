@@ -1,7 +1,8 @@
 # State
 
 ## Next
-- Watch Workers AI use in the Cloudflare dashboard: the free plan gives about 130 analyses a day; beyond that the page falls back to manual cards until the next day (Workers Paid lifts the cap).
+- Watch Workers AI use in the Cloudflare dashboard: the free 10 000 neurons give 100 to 130 analyses a day (80 to 165 neurons each), about 15 visitors who tell their week and try an example; beyond that the page falls back to manual cards until the next day.
+- Before moving to Workers Paid: add a strict cap per visitor and per day (Durable Object). The rate limit binding only stops requests that reuse a connection (measured 2026-12-23).
 - Adjust SAVING_RATE once real diagnostic calls show how close the estimates are.
 - French number for the AI receptionist, then show it on the site.
 

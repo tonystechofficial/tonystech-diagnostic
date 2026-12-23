@@ -21,6 +21,7 @@
 - **Why:** measured on 5 example weeks on 2026-12-23: `json_schema` mode returned empty task lists, `json_object` took 11 s, Mistral Small 3.1 read "trente par semaine" as per month, Llama 4 Scout took 29 s, Gemma 4 spent its tokens reasoning; Llama 3.3 in plain mode got the counts, durations and people right in 2.5–7.5 s, about 75 neurons per analysis (≈ 130 analyses a day on the free 10 000 neurons).
 - **Rejected:** a strict Durable Object limiter for now: the binding is approximate by design (a test passed 46 requests against a limit of 12), and the free plan caps AI spending anyway.
 - **Undo:** change `MODEL` in `worker/index.ts`; the prompt is in `worker/prompt.ts`.
+- **Rate limit measured again the same day:** over one kept-alive connection (what a browser does) the binding blocks after 13 requests; with a new connection per request, 60 requests in 15 s all passed, because the counts are kept per machine. So it stops a looping page, not a determined script, which could use up the free daily quota (visitors then get manual cards). Add a strict cap (Durable Object, per visitor and per day) before moving to Workers Paid, where that quota would turn into a bill.
 
 ## 2026-12-23 — A solution must pay for its own upkeep
 - **Context:** with the AI's stability judgements, some tasks saved just over 1 h a week but less per month than their monthly fee; the result showed "∞ mois pour rentabiliser".
