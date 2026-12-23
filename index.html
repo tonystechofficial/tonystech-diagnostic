@@ -3,51 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Diagnostic gain de temps – Tony's Tech</title>
-  <meta name="description" content="En 5 minutes, découvrez combien d'heures et d'euros votre structure peut gagner grâce aux outils, à l'automatisation et à l'IA." />
+  <title>Racontez-moi votre semaine – Tony's Tech</title>
+  <meta name="description" content="Racontez votre semaine avec vos mots : une IA repère les tâches qui vous font perdre du temps, chiffre ce que vous pouvez récupérer et vous propose les solutions avec leur prix." />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
   <header class="top">
     <img src="/src/logo.webp" alt="Tony's Tech" class="logo" />
-    <nav class="nav"><a class="btn ghost" href="#diagnostic">Faire mon diagnostic</a><a class="btn" href="#rdv">Prendre rendez-vous</a></nav>
+    <nav class="nav"><a class="btn ghost" href="#raconter">Raconter ma semaine</a><a class="btn" href="#rdv">Prendre rendez-vous</a></nav>
   </header>
 
-  <div class="hero-band"><section class="hero">
-    <h1>Combien d'heures votre équipe perd-elle chaque semaine ?</h1>
-    <p class="lead">Relances, ressaisies, prises de rendez-vous, e-mails répétitifs… En 5 minutes, ce diagnostic chiffre le temps et l'argent que vous pouvez récupérer, et vous propose les solutions avec leur prix.</p>
-    <ul class="promises">
-      <li><strong>Plus de temps</strong> pour votre vrai métier</li>
-      <li><strong>Moins d'erreurs</strong> et d'oublis coûteux</li>
-      <li><strong>Moins de fatigue</strong> et de charge mentale</li>
-      <li><strong>Plus de productivité</strong> sans embaucher</li>
-    </ul>
-    <a class="btn hero-cta" href="#cases">Commencer mon diagnostic</a>
-  </section></div>
+  <div class="hero-band"><section class="hero" id="raconter">
+    <p class="kicker">Diagnostic gratuit · 5 minutes</p>
+    <h1>Racontez-moi votre semaine<span class="caret">.</span></h1>
+    <p class="lead">Avec vos mots, comme à un ami. Je repère les tâches qui vous prennent du temps, je chiffre ce que vous pouvez récupérer, et je vous montre les solutions, avec leur prix.</p>
 
-  <section class="cases" id="cases">
-    <h2>Vous vous reconnaissez ?</h2>
-    <p class="muted">Choisissez votre activité : on pré-remplit le diagnostic avec les tâches les plus fréquentes chez vos confrères. Vous ajustez ensuite à votre réalité.</p>
-    <div id="case-grid" class="case-grid"></div>
-  </section>
-
-  <section id="diagnostic" class="diag">
-    <h2>Votre diagnostic</h2>
-    <p class="muted">Pour chaque tâche répétitive, indiquez combien de fois elle revient par semaine et combien de temps elle prend. Les chiffres approximatifs suffisent.</p>
-    <div class="diag-layout">
-      <div>
-        <div id="tasks"></div>
-        <button id="add-task" class="btn ghost" type="button">+ Ajouter une tâche</button>
+    <div class="listen">
+      <div class="paper">
+        <label for="story" class="sr-only">Votre semaine</label>
+        <div class="story-wrap">
+          <div id="story-hl" class="story-hl" aria-hidden="true"></div>
+          <textarea id="story" maxlength="3000" spellcheck="true" placeholder="Par exemple : le lundi matin, je passe une heure à relancer les clients qui n'ont pas payé. Ensuite, je recopie les commandes du site dans le tableur, une vingtaine de minutes…"></textarea>
+        </div>
+        <div class="paper-bar">
+          <button id="mic" class="mic" type="button" aria-pressed="false" title="La dictée utilise la reconnaissance vocale de votre navigateur." hidden></button>
+          <span id="count" class="count">0 / 3000</span>
+          <a id="found" class="found" href="#cards" hidden></a>
+          <button id="analyse" class="btn" type="button">Analyser ma semaine</button>
+        </div>
       </div>
-      <aside id="hourglass" class="hourglass" aria-live="polite">
-        <div id="hourglass-slot"></div>
-        <p class="hg-label lost"><span id="hg-lost">0 h</span>perdues chaque semaine</p>
-        <p class="hg-label won"><span id="hg-won">0 h</span>récupérables chaque semaine</p>
+
+      <aside class="heard">
+        <div class="heard-head">
+          <h2><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Ce que j'entends</h2>
+          <p id="status" class="status" aria-live="polite">Vos tâches apparaîtront ici, au fil de votre récit.</p>
+          <p id="lost" class="lost" hidden></p>
+        </div>
+        <div id="cards" class="cards"></div>
+        <button id="add-task" class="add" type="button">+ Ajouter une tâche à la main</button>
+        <a id="to-result" class="btn to-result" href="#result" hidden>Voir mes deux lundis ↓</a>
       </aside>
     </div>
-  </section>
 
-  <section id="result" class="result" hidden></section>
+    <div class="examples">
+      <span>Pas d'inspiration ? Écoutez une semaine type :</span>
+      <div id="chips" class="chips"></div>
+    </div>
+    <p class="privacy">Votre texte sert seulement à repérer vos tâches : il n'est pas enregistré et ne sert pas à entraîner une IA. Inutile d'y mettre des noms.</p>
+  </section></div>
+
+  <section id="result" class="result" hidden>
+    <div class="mondays-head">
+      <p class="kicker">Votre potentiel</p>
+      <h2>Deux lundis</h2>
+      <p class="lead">Même semaine, mêmes tâches. À gauche, votre lundi aujourd'hui. À droite, le même lundi avec les solutions en place.</p>
+      <label class="leave">D'habitude, je quitte le travail vers <input type="time" id="leave" value="19:00" step="300" /></label>
+    </div>
+    <div id="split" class="split"></div>
+    <div id="details"></div>
+  </section>
 
   <section id="rdv" class="rdv">
     <h2>Prendre rendez-vous</h2>

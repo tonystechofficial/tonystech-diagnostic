@@ -60,6 +60,16 @@ describe("analyseTask", () => {
   });
 });
 
+describe("recommendation", () => {
+  it("never recommends a solution whose monthly fee eats the whole gain", () => {
+    // 2 h/week, partly stable: 1.02 h saved/week = 1 438 €/year = 120 €/month, below the 150 € fee.
+    const r = analyseTask({ ...base, timesPerWeek: 1, minutesEach: 120, stability: "partial" });
+    expect(r.hoursSavedPerWeek).toBeGreaterThan(1);
+    expect(r.paybackMonths).toBe(Infinity);
+    expect(r.recommended).toBe(false);
+  });
+});
+
 describe("buildEstimate", () => {
   it("sums recommended tasks only and ranks them by gain", () => {
     const e = buildEstimate([

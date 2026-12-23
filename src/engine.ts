@@ -28,6 +28,7 @@ export interface TaskResult extends TaskInput {
 }
 
 export const WORK_WEEKS_PER_YEAR = 47;
+export const WORK_DAYS_PER_WEEK = 5;
 export const HOURS_PER_WORK_DAY = 7;
 
 const SOLUTION_BY_NATURE: Record<Nature, Solution> = {
@@ -82,8 +83,8 @@ export function analyseTask(t: TaskInput): TaskResult {
   );
   const monthlyNet = euroGainPerYear / 12 - p.monthly;
   const paybackMonths = monthlyNet > 0 ? setupPrice / monthlyNet : Infinity;
-  const recommended =
-    hoursSavedPerWeek >= 1 || (paybackMonths > 0 && paybackMonths <= 12);
+  // Worth it: it pays for its own upkeep, and saves 1 h a week or pays back within a year.
+  const recommended = monthlyNet > 0 && (hoursSavedPerWeek >= 1 || paybackMonths <= 12);
 
   return {
     ...t,

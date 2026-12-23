@@ -15,25 +15,29 @@ export const STABILITY_LABEL: Record<Stability, string> = {
 
 export const SOLUTION_INFO: Record<
   Solution,
-  { title: string; what: string; benefit: string }
+  { title: string; short: string; what: string; benefit: string }
 > = {
   tool: {
     title: "Mise en place d'un outil adapté",
+    short: "Outil adapté",
     what: "On choisit et configure le bon logiciel (réservation en ligne, paiement, signature électronique, rappels automatiques) et on forme votre équipe.",
     benefit: "Vos clients se servent seuls, à toute heure, et votre équipe arrête de jouer les standardistes.",
   },
   automation: {
     title: "Automatisation entre vos outils",
+    short: "Automatisation",
     what: "Vos logiciels se parlent tout seuls (Make, n8n ou Zapier) : plus de copier-coller, plus de ressaisie, plus d'oubli.",
     benefit: "Zéro erreur de saisie, des informations à jour partout, et des heures rendues à votre équipe.",
   },
   ai: {
     title: "Assistant IA dans vos tâches",
+    short: "Assistant IA",
     what: "Une IA lit, trie et prépare les réponses à vos e-mails, demandes ou documents. Vous gardez la main : vous relisez et validez.",
     benefit: "Des réponses en minutes au lieu d'heures, moins de charge mentale, et des clients servis plus vite.",
   },
   custom: {
     title: "Petit outil sur mesure",
+    short: "Outil sur mesure",
     what: "Une application simple, construite autour de votre façon de travailler, quand aucun logiciel du marché ne convient.",
     benefit: "Un outil qui colle exactement à votre métier, au lieu de tordre votre organisation pour un logiciel.",
   },
@@ -42,8 +46,13 @@ export const SOLUTION_INFO: Record<
 export interface UseCase {
   id: string;
   label: string;
+  /** Chip label for the example stories. */
+  short: string;
   emoji: string;
   pitch: string;
+  /** Example week, typed into the box and analysed like a visitor's story. */
+  story: string;
+  /** Fallback when the AI does not answer. */
   tasks: TaskInput[];
 }
 
@@ -69,6 +78,9 @@ export const USE_CASES: UseCase[] = [
   {
     id: "asso",
     label: "Association, club, ligue",
+    short: "Club de judo",
+    story:
+      "Je suis secrétaire d'un club de judo de 250 adhérents. En septembre, je saisis chaque inscription à la main : le formulaire papier, puis le tableur, puis le logiciel de la fédération, une dizaine de minutes par dossier, et on en a trente par semaine à la rentrée. Le lundi soir, je passe deux heures à relancer les familles qui n'ont pas payé la cotisation. Je réponds aussi tous les jours aux questions des parents par e-mail, ça me prend une demi-heure. Et chaque vendredi, je refais le planning des cours et des compétitions, à peu près une heure.",
     emoji: "🤝",
     pitch: "Vos bénévoles et salariés passent leurs soirées sur les inscriptions, les cotisations et les relances ? Rendez-leur ce temps pour votre projet associatif.",
     tasks: [
@@ -81,6 +93,9 @@ export const USE_CASES: UseCase[] = [
   {
     id: "cabinet",
     label: "Cabinet comptable, avocat, conseil",
+    short: "Cabinet comptable",
+    story:
+      "On est cinq au cabinet. Chaque collaborateur passe environ une heure par jour à relancer les clients pour les pièces manquantes, par mail puis par téléphone. Les justificatifs arrivent de partout, mail, WhatsApp, papier, et quelqu'un les trie et les renomme : une soixantaine par semaine, quatre ou cinq minutes chacun. Ensuite on ressaisit les factures dans le logiciel comptable. Les comptes rendus de rendez-vous, je les tape le soir, une dizaine par semaine, une demi-heure chacun.",
     emoji: "📁",
     pitch: "Collecte des pièces, saisie, relances, comptes rendus : vos collaborateurs facturent moins d'heures qu'ils n'en travaillent. Récupérez ce temps facturable.",
     tasks: [
@@ -93,6 +108,9 @@ export const USE_CASES: UseCase[] = [
   {
     id: "commerce",
     label: "Restaurant, commerce de bouche",
+    short: "Restaurant",
+    story:
+      "J'ai un restaurant de 40 couverts. Le téléphone sonne sans arrêt pendant le service pour les réservations, une soixantaine d'appels par semaine, trois minutes chacun, et je les note sur un cahier. Le dimanche soir, je fais les commandes fournisseurs et l'inventaire sur papier, ça me prend deux heures et demie. Je réponds aussi aux avis Google et aux messages Instagram quand j'ai le temps, une quinzaine par semaine.",
     emoji: "🍽️",
     pitch: "Le téléphone sonne en plein service, les réservations sont notées sur un cahier, les avis Google ne sont jamais demandés ? Chaque table vide est du chiffre perdu.",
     tasks: [
@@ -104,6 +122,9 @@ export const USE_CASES: UseCase[] = [
   {
     id: "beaute",
     label: "Salon de coiffure, barbier, institut",
+    short: "Salon de coiffure",
+    story:
+      "Je tiens un salon de coiffure avec deux employées. On prend une cinquantaine de rendez-vous par semaine au téléphone et sur Instagram, trois minutes chacun, le temps de trouver un créneau dans le cahier. Trois ou quatre clientes par semaine ne viennent pas, alors la veille j'envoie les rappels à la main par SMS, vingt minutes chaque soir. Et je n'ai jamais le temps de demander des avis Google.",
     emoji: "✂️",
     pitch: "Rendez-vous oubliés, créneaux vides, clients qui ne reviennent pas : un salon perd souvent plusieurs centaines d'euros par mois sans le voir.",
     tasks: [
@@ -115,6 +136,9 @@ export const USE_CASES: UseCase[] = [
   {
     id: "artisan",
     label: "Artisan, BTP, dépannage",
+    short: "Plombier",
+    story:
+      "Je suis plombier, seul avec un apprenti. Les devis, je les fais le soir sur Word : environ huit par semaine, quarante minutes chacun. Les factures, une dizaine par semaine, un quart d'heure chacune. Et je relance les clients qui ne paient pas, souvent deux ou trois fois, ça me prend une heure par semaine. Le matin, je passe une demi-heure au téléphone pour caler les interventions de la journée.",
     emoji: "🛠️",
     pitch: "Les devis et factures se font le soir, après les chantiers. Envoyez-les depuis le chantier et faites-vous payer plus vite.",
     tasks: [

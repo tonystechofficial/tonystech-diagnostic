@@ -1,5 +1,13 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tonystech-diagnostic",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
+  // Static files come from the Vite client build (the Cloudflare Vite plugin fills in assets.directory).
+  // Workers AI reads the visitor's story. It has no local simulation: dev uses the real service.
+  "ai": { "binding": "AI", "remote": true },
+  // At most 12 analyses a minute per visitor IP (counted per Cloudflare location).
+  "ratelimits": [
+    { "name": "EXTRACT_LIMITER", "namespace_id": "2612231", "simple": { "limit": 12, "period": 60 } }
+  ]
 }
