@@ -65,14 +65,21 @@ th:not(:first-child), td:not(:first-child) { text-align: right; }
 tfoot td { font-weight: 800; border-bottom: 0; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 48px; }
 .foot { color: var(--muted); font-size: .85rem; padding-bottom: 32px; }
+.nav { display: flex; gap: 10px; }
+.rdv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 48px; }
+.rdv-card { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
+.rdv-card:hover { border-color: var(--gold); }
+.rdv-card .emoji { font-size: 1.8rem; }
+.rdv-card span:last-child { color: var(--muted); font-size: .92rem; }
 @media (max-width: 720px) {
+  .nav .ghost { display: none; }
   .grid { grid-template-columns: 1fr 1fr; }
   .kpis { grid-template-columns: 1fr; }
   .line { grid-template-columns: 1fr; }
   .price { text-align: left; }
 }
 @media print {
-  .top .btn, .hero, .cases, .diag, .cta, .foot { display: none; }
+  .top .nav, .hero, .cases, .diag, .cta, .rdv, .foot { display: none; }
   body, :root { background: #fff; }
   .headline { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .line, .quote { break-inside: avoid; }

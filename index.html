@@ -10,7 +10,7 @@
 <body>
   <header class="top">
     <img src="/src/logo.webp" alt="Tony's Tech" class="logo" />
-    <a class="btn ghost" href="#diagnostic">Faire mon diagnostic</a>
+    <nav class="nav"><a class="btn ghost" href="#diagnostic">Faire mon diagnostic</a><a class="btn" href="#rdv">Prendre rendez-vous</a></nav>
   </header>
 
   <section class="hero">
@@ -38,6 +38,29 @@
   </section>
 
   <section id="result" class="result" hidden></section>
+
+  <section id="rdv" class="rdv">
+    <h2>Prendre rendez-vous</h2>
+    <p class="muted">L'appel de diagnostic de 20 minutes est gratuit et sans engagement. Choisissez le moyen qui vous arrange.</p>
+    <div class="rdv-grid">
+      <a class="rdv-card" href="https://tonys-tech-ia.vercel.app/#demo" target="_blank" rel="noopener">
+        <span class="emoji">🤖</span><strong>Parler à mon assistante IA</strong>
+        <span>Elle répond tout de suite, 24 h/24, et prend votre demande de rendez-vous.</span>
+      </a>
+      <a class="rdv-card" href="tel:+33768012072">
+        <span class="emoji">📞</span><strong>M'appeler</strong>
+        <span>07 68 01 20 72</span>
+      </a>
+      <a class="rdv-card" href="sms:+33768012072">
+        <span class="emoji">💬</span><strong>M'envoyer un message</strong>
+        <span>Par SMS au 07 68 01 20 72, je vous rappelle.</span>
+      </a>
+      <a class="rdv-card" id="rdv-mail" href="mailto:tonys.tech.official@gmail.com?subject=Rendez-vous%20diagnostic%20gain%20de%20temps">
+        <span class="emoji">✉️</span><strong>M'écrire</strong>
+        <span>tonys.tech.official@gmail.com</span>
+      </a>
+    </div>
+  </section>
 
   <footer class="foot">
     Tony's Tech · Ingénieur full-stack & IA · Bordeaux, Paris et à distance

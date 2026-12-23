@@ -143,7 +143,8 @@ function renderResult() {
     <div class="cta">
       <a class="btn" href="mailto:${ISSUER.email}?subject=${encodeURIComponent("Diagnostic gain de temps – " + ref)}&body=${encodeURIComponent(
         `Bonjour Tony,\n\nJ'ai fait le diagnostic (réf. ${ref}). Potentiel : ${hm(e.hoursSavedPerWeek)} par semaine, ${eur(e.euroGainPerYear)} par an.\nJe souhaite réserver l'appel gratuit de 20 minutes.\n\n`,
-      )}">Réserver mon appel gratuit de 20 min</a>
+      )}">Réserver par e-mail</a>
+      <a class="btn ghost" href="#rdv">Autres moyens : assistante IA, appel, SMS</a>
       <button class="btn ghost" id="print" type="button">Télécharger en PDF</button>
     </div>`
     : `<p class="lead">Avec ces chiffres, aucune solution ne serait rentable pour vous. Ajoutez vos tâches les plus longues ou les plus fréquentes pour voir le potentiel.</p>`;
