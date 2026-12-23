@@ -1,3 +1,7 @@
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/inter";
+import { equivalents } from "./equivalents";
+import { SECTOR_ICONS, HOURGLASS } from "./icons";
 import { buildEstimate, type TaskInput, type Nature, type Stability } from "./engine";
 import {
   ISSUER,
@@ -18,8 +22,9 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function hm(hours: number): string {
-  const h = Math.floor(hours);
-  const m = Math.round((hours - h) * 60);
+  const total = Math.round(hours * 60); // round once, so 11.999 h is "12 h", never "11 h 60"
+  const h = Math.floor(total / 60);
+  const m = total % 60;
   return m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`;
 }
 
@@ -27,7 +32,7 @@ function renderCases() {
   $("#case-grid").innerHTML = USE_CASES.map(
     (c) => `
     <button class="case ${c.id === sector ? "active" : ""}" data-case="${c.id}" type="button">
-      <span class="emoji">${c.emoji}</span>
+      <span class="icon">${SECTOR_ICONS[c.id] ?? ""}</span>
       <strong>${c.label}</strong>
       <span>${c.pitch}</span>
     </button>`,
@@ -105,10 +110,14 @@ function renderResult() {
       <p class="kicker">Votre potentiel</p>
       <h2>Vous pouvez récupérer <mark>${hm(e.hoursSavedPerWeek)} par semaine</mark>, soit ${hm(perDay)} par jour.</h2>
       <div class="kpis">
-        <div><span class="big">${num(e.workDaysSavedPerYear, 0)}</span><span>journées de travail libérées par an</span></div>
-        <div><span class="big">${eur(e.euroGainPerYear)}</span><span>économisés chaque année</span></div>
+        <div><span class="big" data-count="${Math.round(e.workDaysSavedPerYear)}">${num(e.workDaysSavedPerYear, 0)}</span><span>journées de travail libérées par an</span></div>
+        <div><span class="big" data-count="${Math.round(e.euroGainPerYear)}" data-eur>${eur(e.euroGainPerYear)}</span><span>économisés chaque année</span></div>
         <div><span class="big">${e.paybackMonths < 1 ? "&lt; 1" : num(e.paybackMonths)}</span><span>mois pour rentabiliser</span></div>
       </div>
+      <p class="kicker small-kicker">Concrètement, chaque année, c'est…</p>
+      <div class="equiv">${equivalents(e.hoursSavedPerYear).filter((q) => q.id !== "days")
+        .map((q) => `<div><span class="big" data-count="${q.value}">${q.value}</span><span>${q.label}</span></div>`)
+        .join("")}</div>
       <p class="lead">Moins de tâches répétitives, c'est aussi moins de fatigue, moins d'erreurs et une équipe disponible pour ce qui compte : vos clients, vos adhérents, votre développement.</p>
     </div>
 
@@ -148,11 +157,58 @@ function renderResult() {
       <button class="btn ghost" id="print" type="button">Télécharger en PDF</button>
     </div>`
     : `<p class="lead">Avec ces chiffres, aucune solution ne serait rentable pour vous. Ajoutez vos tâches les plus longues ou les plus fréquentes pour voir le potentiel.</p>`;
+  countUp(box);
+}
+
+// Count numbers up from 0 when the result appears or changes.
+let lastCounts = "";
+function countUp(root: HTMLElement) {
+  const els = [...root.querySelectorAll<HTMLElement>("[data-count]")];
+  const key = els.map((x) => x.dataset.count).join(",");
+  if (key === lastCounts || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  lastCounts = key;
+  const start = performance.now();
+  const step = (now: number) => {
+    const k = Math.min(1, (now - start) / 900);
+    const ease = 1 - Math.pow(1 - k, 3);
+    for (const x of els) {
+      const v = Number(x.dataset.count) * ease;
+      x.textContent = x.dataset.eur !== undefined ? eur(v) : num(v, 0);
+    }
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Hourglass: top = time lost each week, bottom = time won back (scale 20 h).
+let flipped = false;
+function setHourglass() {
+  const panel = document.getElementById("hourglass");
+  if (!panel) return;
+  const e = buildEstimate(tasks);
+  const lost = tasks.reduce((s, t) => s + (t.timesPerWeek * t.minutesEach) / 60, 0);
+  const won = e.hoursSavedPerWeek;
+  const top = Math.min(1, lost / 20) * 80;
+  const bottom = Math.min(1, won / 20) * 80;
+  const st = panel.querySelector<SVGRectElement>(".hg-sand-top")!;
+  const sb = panel.querySelector<SVGRectElement>(".hg-sand-bottom")!;
+  st.setAttribute("y", String(100 - top));
+  st.setAttribute("height", String(top));
+  sb.setAttribute("y", String(186 - bottom));
+  sb.setAttribute("height", String(bottom));
+  panel.classList.toggle("flowing", won > 0);
+  panel.querySelector("#hg-lost")!.textContent = hm(lost);
+  panel.querySelector("#hg-won")!.textContent = hm(won);
+  if (won > 0 && !flipped) {
+    flipped = true;
+    panel.classList.add("turn");
+  }
 }
 
 function refresh() {
   renderTasks();
   renderResult();
+  setHourglass();
 }
 
 document.addEventListener("click", (ev) => {
@@ -185,7 +241,9 @@ document.addEventListener("input", (ev) => {
   const t = tasks[Number(box.dataset.i)] as unknown as Record<string, unknown>;
   t[f] = el instanceof HTMLInputElement && el.type === "number" ? Math.max(0, Number(el.value) || 0) : (el.value as Nature | Stability | string);
   renderResult(); // keep focus: do not re-render the inputs
+  setHourglass();
 });
 
+document.getElementById("hourglass-slot")!.innerHTML = HOURGLASS;
 renderCases();
 refresh();

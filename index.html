@@ -13,7 +13,7 @@
     <nav class="nav"><a class="btn ghost" href="#diagnostic">Faire mon diagnostic</a><a class="btn" href="#rdv">Prendre rendez-vous</a></nav>
   </header>
 
-  <section class="hero">
+  <div class="hero-band"><section class="hero">
     <h1>Combien d'heures votre équipe perd-elle chaque semaine ?</h1>
     <p class="lead">Relances, ressaisies, prises de rendez-vous, e-mails répétitifs… En 5 minutes, ce diagnostic chiffre le temps et l'argent que vous pouvez récupérer, et vous propose les solutions avec leur prix.</p>
     <ul class="promises">
@@ -22,9 +22,10 @@
       <li><strong>Moins de fatigue</strong> et de charge mentale</li>
       <li><strong>Plus de productivité</strong> sans embaucher</li>
     </ul>
-  </section>
+    <a class="btn hero-cta" href="#cases">Commencer mon diagnostic</a>
+  </section></div>
 
-  <section class="cases">
+  <section class="cases" id="cases">
     <h2>Vous vous reconnaissez ?</h2>
     <p class="muted">Choisissez votre activité : on pré-remplit le diagnostic avec les tâches les plus fréquentes chez vos confrères. Vous ajustez ensuite à votre réalité.</p>
     <div id="case-grid" class="case-grid"></div>
@@ -33,8 +34,17 @@
   <section id="diagnostic" class="diag">
     <h2>Votre diagnostic</h2>
     <p class="muted">Pour chaque tâche répétitive, indiquez combien de fois elle revient par semaine et combien de temps elle prend. Les chiffres approximatifs suffisent.</p>
-    <div id="tasks"></div>
-    <button id="add-task" class="btn ghost" type="button">+ Ajouter une tâche</button>
+    <div class="diag-layout">
+      <div>
+        <div id="tasks"></div>
+        <button id="add-task" class="btn ghost" type="button">+ Ajouter une tâche</button>
+      </div>
+      <aside id="hourglass" class="hourglass" aria-live="polite">
+        <div id="hourglass-slot"></div>
+        <p class="hg-label lost"><span id="hg-lost">0 h</span>perdues chaque semaine</p>
+        <p class="hg-label won"><span id="hg-won">0 h</span>récupérables chaque semaine</p>
+      </aside>
+    </div>
   </section>
 
   <section id="result" class="result" hidden></section>
